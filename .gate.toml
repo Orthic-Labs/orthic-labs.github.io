@@ -1,0 +1,14 @@
+# Static site with no build step. Check source and exercise isolated payload failures.
+include_go = false
+
+[[check]]
+id = "pages-unix"
+systems = ["macos", "linux"]
+cmd = "python3 -B tools/test_pages.py"
+reads = [".nojekyll", "tools", "index.html", "es", "ja", "ko", "zh-hans", "assets", "robots.txt", "sitemap.xml"]
+
+[[check]]
+id = "pages-windows"
+systems = ["windows"]
+cmd = "py -3.11 -B tools/test_pages.py"
+reads = [".nojekyll", "tools", "index.html", "es", "ja", "ko", "zh-hans", "assets", "robots.txt", "sitemap.xml"]
